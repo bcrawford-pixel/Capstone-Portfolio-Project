@@ -41,4 +41,31 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
+    // 3. Contact Form Validation & Feedback (Runs on contact.html)
+  const contactForm = document.getElementById("contact-form");
+  const formStatus = document.getElementById("form-status");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        formStatus.textContent = "Please fill out your name, email, and message before sending.";
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        formStatus.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      formStatus.textContent = `Thanks, ${name}! Your message has been received.`;
+      contactForm.reset();
+    });
+  }
+
 });
