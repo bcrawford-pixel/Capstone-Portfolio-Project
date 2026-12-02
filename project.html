@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Benjamin Crawford Portfolio</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Benjamin Crawford</a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        Dark Mode
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>My Projects &amp; Roadmap</h1>
+    <p>Filter by category to see what I have built and what I am currently developing.</p>
+
+    <div class="filter-controls" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+      <button type="button" class="filter-btn" data-filter="gamedev">Game Dev</button>
+      <button type="button" class="filter-btn" data-filter="web">Web &amp; Advocacy</button>
+    </div>
+
+    <section class="projects-grid" aria-label="Project list">
+      <article class="card" data-category="gamedev">
+        <h2>Original Godot Game</h2>
+        <p>
+          My first playable game built from the ground up using the Godot Engine. 
+          Created while learning core programming logic, player movement, scene management, 
+          and game mechanics.
+        </p>
+        <p class="tech-stack"><strong>Tools:</strong> Godot Engine, GDScript</p>
+      </article>
+
+      <article class="card" data-category="web">
+        <h2>CyberCare Support Platform (In Progress)</h2>
+        <p>
+          An upcoming web project dedicated to helping victims of cyberbullying. Designed 
+          to provide accessible resources, reporting guides, and a supportive online space.
+        </p>
+        <p class="tech-stack"><strong>Tools:</strong> Semantic HTML, CSS, JavaScript</p>
+      </article>
+
+      <article class="card" data-category="web">
+        <h2>Web Development Coursework &amp; Milestones</h2>
+        <p>
+          A collection of responsive HTML and CSS websites built during my coding coursework, 
+          focusing on semantic structure, layout design, and GitHub deployment.
+        </p>
+        <p class="tech-stack">
+          <strong>Repo:</strong> 
+          <a href="https://github.com/project-milestone-1" target="_blank" rel="noopener noreferrer">View project-milestone-1 on GitHub</a>
+        </p>
+      </article>
+
+      <article class="card" data-category="gamedev">
+        <h2>Unity &amp; Unreal Engine Prototypes</h2>
+        <p>
+          Next on my learning roadmap: transitioning my game design skills into Unity and 
+          Unreal Engine to experiment with 3D environments, physics, and interactive gameplay.
+        </p>
+        <p class="tech-stack"><strong>Focus:</strong> Unity, Unreal Engine, C# / Blueprints</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        &copy; 2026 Benjamin Crawford &bull; 
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">://github.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
