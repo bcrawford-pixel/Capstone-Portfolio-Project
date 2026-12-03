@@ -1,23 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Dark Mode Toggle (Persists across both pages via localStorage)
+  // 1. Dark Mode Toggle (Persists across all pages via localStorage)
   const themeToggle = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("portfolio-theme");
 
-  if (savedTheme === "dark") {
-    document.body.classList.add("dark-theme");
-    themeToggle.textContent = "Light Mode";
-    themeToggle.setAttribute("aria-label", "Switch to light mode");
+  if (themeToggle) {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-theme");
+      themeToggle.textContent = "Light Mode";
+      themeToggle.setAttribute("aria-label", "Switch to light mode");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-theme");
+      themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+      localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    });
   }
-
-  themeToggle.addEventListener("click", () => {
-    const isDark = document.body.classList.toggle("dark-theme");
-    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
-    themeToggle.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
-  });
 
   // 2. Project Category Filtering (Runs on projects.html)
   const filterButtons = document.querySelectorAll(".filter-btn");
@@ -25,9 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      // Update active button styling
-      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      // Update active button styling and screen-reader state
+      filterButtons.forEach((btn) => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
       button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
 
       const filterValue = button.getAttribute("data-filter");
 
@@ -41,7 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
-    // 3. Contact Form Validation & Feedback (Runs on contact.html)
+
+  // 3. Contact Form Validation & Feedback (Runs on contact.html)
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
 
@@ -49,17 +57,30 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("message").value.trim();
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
 
-      if (!name || !email || !message) {
-        formStatus.textContent = "Please fill out your name, email, and message before sending.";
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) {
+        formStatus.textContent = "Please enter your name before sending.";
+        nameInput.focus();
         return;
       }
 
-      if (!email.includes("@") || !email.includes(".")) {
+      if (!emailPattern.test(email)) {
         formStatus.textContent = "Please enter a valid email address.";
+        emailInput.focus();
+        return;
+      }
+
+      if (!message) {
+        formStatus.textContent = "Please enter a message before sending.";
+        messageInput.focus();
         return;
       }
 
@@ -67,5 +88,4 @@ document.addEventListener("DOMContentLoaded", () => {
       contactForm.reset();
     });
   }
-
 });
