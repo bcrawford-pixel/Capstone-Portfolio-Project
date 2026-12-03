@@ -15,15 +15,14 @@
   <header>
     <div class="container nav-container">
       <a href="index.html" class="logo">Benjamin Crawford</a>
-     <nav aria-label="Main Navigation">
+      <nav aria-label="Main Navigation">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="projects.html">Projects</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
-
 
       <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
         Dark Mode
@@ -36,9 +35,9 @@
     <p>Filter by category to see what I have built and what I am currently developing.</p>
 
     <div class="filter-controls" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-      <button type="button" class="filter-btn" data-filter="gamedev">Game Dev</button>
-      <button type="button" class="filter-btn" data-filter="web">Web &amp; Advocacy</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+      <button type="button" class="filter-btn" data-filter="gamedev" aria-pressed="false">Game Dev</button>
+      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Advocacy</button>
     </div>
 
     <section class="projects-grid" aria-label="Project list">
@@ -69,7 +68,7 @@
         </p>
         <p class="tech-stack">
           <strong>Live Site:</strong> 
-          <a href="https://bcrawford-pixel.github.io/project-milestone-1/" target="_blank" rel="noopener noreferrer">Visit Project Milestone 1</a>
+          <a href="https://github.io" target="_blank" rel="noopener noreferrer">Visit Project Milestone 1</a>
         </p>
       </article>
 
