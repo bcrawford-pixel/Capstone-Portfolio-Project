@@ -72,6 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       },
       {
+        input: document.getElementById("topic"),
+        errorEl: document.getElementById("topic-error"),
+        validate: (val) => (!val ? "Please select a topic before sending." : "")
+      },
+      {
         input: document.getElementById("message"),
         errorEl: document.getElementById("message-error"),
         validate: (val) => (!val ? "Please enter a message before sending." : "")
@@ -91,9 +96,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Clear or update error messages live as the user fixes an invalid field
+    // Clear or update error messages live as the user types or changes a dropdown
     fields.forEach((field) => {
-      field.input.addEventListener("input", () => {
+      const eventType = field.input.tagName === "SELECT" ? "change" : "input";
+      field.input.addEventListener(eventType, () => {
         if (field.input.hasAttribute("aria-invalid")) {
           validateField(field);
         }
@@ -126,4 +132,4 @@ document.addEventListener("DOMContentLoaded", () => {
       contactForm.reset();
     });
   }
-});
+
