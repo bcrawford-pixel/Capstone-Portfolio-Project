@@ -6,6 +6,7 @@
   --accent-hover: #065f46;
   --accent-text: #ffffff;
   --border-color: #cbd5e1;
+  --error-color: #b91c1c; /* High-contrast Crimson (>5.6:1 on surface) */
 }
 
 body.dark-theme {
@@ -16,6 +17,7 @@ body.dark-theme {
   --accent-hover: #6ee7b7;
   --accent-text: #064e3b;
   --border-color: #334155;
+  --error-color: #f87171; /* Soft Coral Red (>6.2:1 on surface) */
 }
 
 * {
@@ -294,6 +296,37 @@ p {
 .form-group textarea:focus {
   outline: 3px solid var(--accent-color);
   outline-offset: 2px;
+}
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--error-color);
+  border-width: 2px;
+}
+
+.form-group input[aria-invalid="true"]:focus,
+.form-group select[aria-invalid="true"]:focus,
+.form-group textarea[aria-invalid="true"]:focus {
+  outline-color: var(--error-color);
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  margin-bottom: 0; /* Overrides global p { margin-bottom: 1.25rem; } */
+}
+
+.error:empty {
+  display: none;
+}
+
+.form-status {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: var(--accent-color);
 }
 
 .form-status {
