@@ -28,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      // Update active button styling and screen-reader state
       filterButtons.forEach((btn) => {
         btn.classList.remove("active");
         btn.setAttribute("aria-pressed", "false");
@@ -96,7 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Clear or update error messages live as the user types or changes a dropdown
     fields.forEach((field) => {
       const eventType = field.input.tagName === "SELECT" ? "change" : "input";
       field.input.addEventListener(eventType, () => {
@@ -132,4 +130,4 @@ document.addEventListener("DOMContentLoaded", () => {
       contactForm.reset();
     });
   }
-
+});
