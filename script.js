@@ -54,36 +54,74 @@ document.addEventListener("DOMContentLoaded", () => {
   const formStatus = document.getElementById("form-status");
 
   if (contactForm) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const fields = [
+      {
+        input: document.getElementById("name"),
+        errorEl: document.getElementById("name-error"),
+        validate: (val) => (!val ? "Please enter your name before sending." : "")
+      },
+      {
+        input: document.getElementById("email"),
+        errorEl: document.getElementById("email-error"),
+        validate: (val) => {
+          if (!val) return "Please enter your email address.";
+          if (!emailPattern.test(val)) return "Please enter a valid email address.";
+          return "";
+        }
+      },
+      {
+        input: document.getElementById("message"),
+        errorEl: document.getElementById("message-error"),
+        validate: (val) => (!val ? "Please enter a message before sending." : "")
+      }
+    ];
+
+    function validateField(field) {
+      const errorMessage = field.validate(field.input.value.trim());
+      field.errorEl.textContent = errorMessage;
+
+      if (errorMessage) {
+        field.input.setAttribute("aria-invalid", "true");
+        return false;
+      } else {
+        field.input.removeAttribute("aria-invalid");
+        return true;
+      }
+    }
+
+    // Clear or update error messages live as the user fixes an invalid field
+    fields.forEach((field) => {
+      field.input.addEventListener("input", () => {
+        if (field.input.hasAttribute("aria-invalid")) {
+          validateField(field);
+        }
+      });
+    });
+
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      formStatus.textContent = "";
 
-      const nameInput = document.getElementById("name");
-      const emailInput = document.getElementById("email");
-      const messageInput = document.getElementById("message");
+      let firstInvalidInput = null;
+      let isFormValid = true;
 
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const message = messageInput.value.trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      fields.forEach((field) => {
+        if (!validateField(field)) {
+          isFormValid = false;
+          if (!firstInvalidInput) {
+            firstInvalidInput = field.input;
+          }
+        }
+      });
 
-      if (!name) {
-        formStatus.textContent = "Please enter your name before sending.";
-        nameInput.focus();
+      if (!isFormValid) {
+        firstInvalidInput.focus();
         return;
       }
 
-      if (!emailPattern.test(email)) {
-        formStatus.textContent = "Please enter a valid email address.";
-        emailInput.focus();
-        return;
-      }
-
-      if (!message) {
-        formStatus.textContent = "Please enter a message before sending.";
-        messageInput.focus();
-        return;
-      }
-
+      const name = document.getElementById("name").value.trim();
       formStatus.textContent = `Thanks, ${name}! Your message has been received.`;
       contactForm.reset();
     });
