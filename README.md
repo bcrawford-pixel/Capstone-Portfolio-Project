@@ -3,7 +3,7 @@
 
 A responsive, accessible personal portfolio website showcasing my journey in game development (Godot, Unity, Unreal Engine) and purposeful front-end web development—including my upcoming **CyberCare** cyberbullying support platform.
 
-🔗 **Live Site:** [https://github.io](https://github.io)
+🔗 **Live Site:** https://bcrawford-pixel.github.io/project-milestone-1/
 
 ---
 
